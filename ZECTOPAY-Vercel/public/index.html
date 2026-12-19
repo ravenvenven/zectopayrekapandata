@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZECTOPAY • Rekap Langganan</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#322942;--muted:#b3a9c6;--purple:#c0a0ff}
+body{margin:0;background:radial-gradient(ellipse at 75% 0,#251641,transparent 55%),#0e0a17;color:#faf7ff;font:14px/1.5 "Segoe UI",Arial,sans-serif;min-height:100vh}
+header{background:#120d1eda;border-bottom:1px solid var(--line)}
+main,nav{width:min(1180px,92%);margin:auto}
+nav,.row,.tools,footer,.buttons{display:flex;align-items:center;gap:12px}
+nav{height:74px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:1.7px;font-size:18px}
+.brand svg{width:36px;height:36px}
+svg{width:18px;height:18px;vertical-align:middle;flex:none}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3vw,35px);letter-spacing:-1px}
+h2{font-size:18px}
+p,footer,small{color:var(--muted)}
+small,footer{font-size:12px}
+.row,footer{justify-content:space-between}
+.intro{margin:38px 0 26px}
+button,input,select{background:#1d162b;border:1px solid #403351;border-radius:10px;padding:0 14px;height:42px;color:inherit;font:inherit;min-width:0}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;white-space:nowrap}
+button:hover,select:hover{border-color:#ac83ff;background-color:#302343}
+:focus-visible{outline:2px solid #c4a1ff;outline-offset:2px}
+.primary{background:linear-gradient(120deg,#9255f7,#7238df);border-color:#a36dff;box-shadow:0 4px 20px #7934ff29;color:white}
+.primary:hover{filter:brightness(1.14)}
+.switch{display:flex;background:#0e0b16;padding:4px;border:1px solid var(--line);border-radius:12px}
+.switch button{height:32px;background:none;border:0;font-size:13px;color:var(--muted)}
+.switch [aria-pressed=true]{background:#372851;color:#e1d2ff;border-radius:8px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:26px}
+.stat{display:block;height:auto;position:relative;text-align:left;padding:20px;overflow:hidden;border-radius:16px;background:linear-gradient(115deg,#1d162d,#171222);border-color:var(--line);color:#d5cce3;font-weight:500}
+.stat:after{content:"";position:absolute;right:-55px;bottom:-106px;width:175px;height:175px;border-radius:50%;background:repeating-radial-gradient(circle,var(--c) 0 1px,transparent 1.6px 7px);opacity:.15}
+.stat:hover,.stat[aria-pressed=true]{border-color:var(--c);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 15%,#191228),#1a1429)}
+.stat b{display:block;font-size:32px;margin-top:9px;color:white}
+.icon{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);margin-right:9px;vertical-align:middle}
+section,dialog{background:#181224;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 15px 45px #05010c29}
+.tools{padding:20px;flex-wrap:wrap}
+.tools h2{margin-right:auto}
+.search{position:relative}
+.search svg{position:absolute;left:13px;top:12px;color:var(--muted)}
+.search input{padding-left:40px;width:285px}
+input,select{background:#100c1b}
+input::placeholder{color:#9e92af}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:13.5px}
+th,td{padding:16px 14px;border-block:1px solid var(--line);overflow-wrap:anywhere}
+th{background:#211932;color:#bfb4d1;font-size:12px;font-weight:600;white-space:nowrap}
+td:first-child,th:first-child{padding-left:22px}
+td:first-child{font-weight:600;max-width:245px}
+td:nth-child(2),td:nth-child(3){max-width:160px}
+td:nth-child(n+4){white-space:nowrap}
+tr:hover td{background:#21193280}
+td:last-child,th:last-child{text-align:center}
+.badge{display:inline-flex;align-items:center;gap:6px;color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:20px;padding:5px 10px;font-size:12px;font-weight:600}
+.badge:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.flat{height:32px;padding:6px;border:0;background:none;color:var(--muted)}
+.flat svg{width:16px}
+.danger{color:#ff8fab}
+footer{padding:15px 20px}
+#empty{text-align:center;padding:55px 20px}
+#note{margin:16px 0 35px;font-size:13px}
+dialog{padding:24px;width:min(470px,94%);max-height:92dvh;overflow:auto}
+dialog::backdrop{background:#07030ec9;backdrop-filter:blur(5px)}
+label{display:block;margin:15px 0 0}
+label input{display:block;margin-top:6px;width:100%}
+form .row label{width:48%}
+dialog .buttons{justify-content:flex-end;margin-top:23px}
+#confirmText{margin-top:15px;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 18px;background:#392657;border:1px solid #a078eb;border-radius:12px}
+[hidden]{display:none!important}
+@media(max-width:960px){
+#stats{grid-template-columns:repeat(2,1fr);gap:10px}
+.tools h2{width:100%}.search{flex:1}.search input{width:100%}
+thead{display:none}table,tbody{display:block}tbody{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 15px}
+tr{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;background:#1d162c}
+td,td:first-child,td:nth-child(2),td:nth-child(3){display:flex;justify-content:space-between;align-items:center;max-width:none;text-align:right;border:0;padding:6px;gap:10px}
+td:before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:400;flex:none}
+td:last-child:before{margin-right:auto}td:last-child{justify-content:flex-end;border-top:1px solid var(--line);padding-bottom:0;margin-top:6px}
+}
+@media(max-width:680px){
+nav{height:64px}.brand{font-size:14px;letter-spacing:1px;gap:6px}.brand svg{width:28px}
+.switch button{font-size:12px;padding:0 8px}
+.intro{display:block;margin:22px 0 18px}.intro p{font-size:13px}
+.buttons{gap:8px}.intro .buttons{margin-top:16px}.intro button{flex:1}
+.stat{padding:12px;font-size:12px}.icon{width:25px;height:25px;margin-right:6px}.icon svg{width:15px}.stat b{font-size:25px;margin-top:5px}
+#stats{margin-bottom:16px}tbody{grid-template-columns:1fr}.tools{padding:15px}.search,select{flex:auto;width:100%}footer{padding:14px;gap:4px}dialog{padding:17px}input{font-size:16px}
+}
+button:disabled{opacity:.4;cursor:default} 
+@media(max-width:365px){.stat{padding:9px;font-size:11px}.stat .icon{margin-right:3px}.intro button{padding:0 8px}}
+#bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;align-items:center}
+#bar button{height:36px;font-size:13px}
+#identity{color:#d9c2ff;margin-right:auto;overflow-wrap:anywhere}
+#login{max-width:410px;width:92%;padding:30px;margin:10vh auto}
+#login button{width:100%;margin:22px 0 10px}
+#login h1{margin-bottom:6px}
+.entry{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.entry button{height:32px;font-size:12px}
+input[type=checkbox]{width:18px;height:18px;display:inline-block;vertical-align:middle;margin:0 6px 0 0}
+label select{width:100%;margin-top:6px}
+.renew{height:30px;font-size:12px;color:#dbc3ff;background:#362254;padding:0 8px}
+#panel{width:min(550px,94%)}
+#panel p{margin-top:12px}
+summary{cursor:pointer;color:var(--purple);padding:14px 0}
+@media(max-width:1130px) and (min-width:961px){td,th{padding:12px 5px;font-size:12px}}
+@media(max-width:680px){#identity{width:100%}#bar button{flex:auto}.intro{margin-top:16px}.entry.row{flex-wrap:wrap}}
+</style>
+<header><nav>
+<div class="brand"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#8d50f8"/><path fill="white" d="M11 9H33L18 25H31L28 31H6L21 15H8Z"/></svg>ZECTOPAY</div>
+<div class="switch" id="switch" hidden><button id="mine">Data saya</button><button id="demo">Contoh</button></div>
+</nav></header>
+<section id="login"><form id="signin"><h1>Masuk</h1><p>Kelola langganan ZECTOPAY</p><label>Username<input name="name" autocomplete="username" required></label><label>Kata sandi<input type="password" name="pass" autocomplete="current-password" required></label><button class="primary">Masuk</button><small id="hint">Gunakan akun admin atau reseller.</small></form></section>
+<dialog id="panel"><div class="row"><h2 id="heading"></h2><button aria-label="Tutup" onclick="$('panel').close()">✕</button></div><div id="content"></div></dialog>
+<main hidden id="app">
+<div id="bar"><span id="identity"></span><button id="refresh">Muat ulang</button><button id="history">Riwayat</button><button id="team">Reseller</button><button id="backup">Cadangan</button><button id="wa">WhatsApp</button><button id="profile">Akun</button><button id="logout">Keluar</button></div>
+<div class="row intro"><div><h1>Rekap Langganan</h1><p id="dateLine"></p></div>
+<div class="buttons"><button id="csv" data-icon="download">Ekspor CSV</button><button class="primary" id="add" data-icon="plus">Tambah Data</button></div></div>
+<div id="stats"></div>
+<section>
+<div class="tools"><h2>Daftar Akun</h2><div class="search" data-icon="search"><input id="query" type="search" placeholder="Cari akun, customer, lokasi…" aria-label="Cari data"></div>
+<select id="sort" aria-label="Urutan"><option value="new">Order terbaru</option><option value="end">Habis terdekat</option><option value="name">Customer A–Z</option></select></div>
+<table><thead><tr><th>Akun</th><th>Nama Customer</th><th>Dev Lokasi</th><th>Tanggal Order</th><th>Tanggal Habis</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="empty" hidden></div>
+<footer><span id="count"></span><div class="buttons"><button id="prev" aria-label="Sebelumnya">‹</button><span id="page"></span><button id="next" aria-label="Selanjutnya">›</button></div></footer>
+</section>
+<p id="note"></p>
+</main>
+<dialog id="editor"><form id="form">
+<div class="row"><h2 id="title"></h2><button type="button" class="flat" onclick="this.closest('dialog').close()" aria-label="Tutup">✕</button></div>
+<label>Akun<input name="account" placeholder="Email atau username" maxlength="120" required pattern=".*\S.*"></label><small>Gunakan ID akun tanpa kata sandi.</small>
+<label>Nama Customer<input name="customer" maxlength="90" required pattern=".*\S.*"></label>
+<label>Dev Lokasi<input name="device" placeholder="Contoh Android · Bandung" maxlength="100" required pattern=".*\S.*"></label>
+<div class="row"><label>Tanggal Order<input type="date" name="start" required></label><label>Tanggal Habis<input type="date" name="end" required></label></div>
+<label id="ownerLabel">Pemilik<select id="owner"></select></label>
+<label>WhatsApp (opsional)<input name="phone" type="tel" placeholder="081234567890" maxlength="20"></label>
+<label><input type="checkbox" name="consent">Pelanggan menyetujui pengingat WhatsApp</label>
+<div class="buttons"><button type="button" id="month">+30 hari</button><button class="primary">Simpan Data</button></div>
+</form></dialog>
+<dialog id="confirm"><h2>Hapus data?</h2><p id="confirmText"></p><div class="buttons"><button onclick="this.closest('dialog').close()">Batal</button><button class="danger" id="remove">Hapus</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const $=id=>document.getElementById(id);
+const paths={
+ download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',plus:'M12 5v14M5 12h14',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+ all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+ clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+ off:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9l6 6m0-6-6 6',
+ edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+const key='zectopay.rekap.v1', day=86400000;
+const today=()=>new Date(Date.now()+7*3600000).toISOString().slice(0,10);
+const shift=(date,n)=>new Date(Date.parse(date)+day*n).toISOString().slice(0,10);
+const pretty=d=>new Date(d).toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+const names=['Total Akun','Aktif','Segera Habis','Sudah Habis'],colors=['#b892ff','#58dfb2','#ffbd65','#ff829f'];
+const status=r=>r.end<today()?3:r.end<=shift(today(),3)?2:1;
+const fields=['account','customer','device','start','end'];
+const labels=[...document.querySelectorAll('th')].map(th=>th.textContent);
+let sample=['Nadia Putri','Raka Pratama','Dinda Sari','Reza Maulana','Alya Safitri','Bima Aditya','Laras Ayu','Fajar Putra'].map((customer,i)=>({
+ account:customer.split(' ')[0].toLowerCase()+'@example.com',customer,
+ device:['iOS · Jakarta','Android · Solo','PC · Surabaya','iOS · Bekasi','TV · Bandung','PC · Bogor','Android · Bali','TV · Malang'][i],
+ start:shift(today(),-3-i*5),end:shift(today(),[27,22,17,12,7,2,0,-8][i])}));
+let data=[],state={},busy=false;
+let example=false,filter=0,page=1,shown=[],selected=-1,timer;
+const list=()=>example?sample:data;
+function toast(msg){$('toast').hidden=false;$('toast').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3500)}
+function render(){
+ $('dateLine').textContent=new Date(today()).toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})+' · WIB';
+ $('mine').setAttribute('aria-pressed',!example);$('demo').setAttribute('aria-pressed',example);
+ $('note').textContent=example?'Mode contoh • Tidak ada pesan yang dikirim.':(state.cloud?'Supabase':'Database lokal')+' • WhatsApp '+(state.wa?'terjadwal':'belum aktif')+' • Perpanjang +30 hari dari tanggal habis atau hari ini jika sudah lewat.';
+ $('identity').textContent=state.me+' / '+(state.me==='admin'?'Admin':'Reseller');
+ for(const id of ['team','backup','wa'])$(id).hidden=state.me!=='admin'||example;
+ $('stats').innerHTML=names.map((name,i)=>'<button class="stat" style="--c:'+colors[i]+'" aria-pressed="'+(filter===i)+'"><span class="icon">'+icon(['all','ok','clock','off'][i])+'</span>'+name+'<b>'+list().filter(r=>!i||status(r)===i).length+'</b></button>').join('');
+ Array.from($('stats').children).forEach((el,i)=>el.onclick=()=>{filter=filter===i?0:i;page=1;render()});
+ const q=$('query').value.trim().toLowerCase();
+ shown=list().filter(r=>(!filter||status(r)===filter)&&[r.account,r.customer,r.device,r.owner,r.phone].join(' ').toLowerCase().includes(q));
+ shown.sort((a,b)=>$('sort').value==='name'?a.customer.localeCompare(b.customer,'id'):$('sort').value==='end'?Number(a.end<today())-Number(b.end<today())||a.end.localeCompare(b.end):b.start.localeCompare(a.start));
+ const total=Math.max(1,Math.ceil(shown.length/8));
+ page=Math.min(page,total);
+ $('rows').replaceChildren();
+ for(const r of shown.slice((page-1)*8,page*8)){
+  const row=$('rows').insertRow(),id=list().indexOf(r),s=status(r),days=(Date.parse(r.end)-Date.parse(today()))/day;
+  const cells=labels.map(label=>{const c=row.insertCell();c.dataset.label=label;return c});
+  fields.forEach((k,i)=>cells[i].textContent=i>2?pretty(r[k]):r[k]);
+  if(r.owner&&state.me==='admin'){
+    const small=document.createElement('small');small.textContent=r.owner;cells[0].append(document.createElement('br'),small)
+  }
+  const plus=document.createElement('button');plus.className='renew';plus.textContent='+30 hari';plus.title='Perpanjang '+r.customer;
+  plus.onclick=async()=>{
+   if(example){const before=r.end;r.end=shift(before<today()?today():before,30);(r.history??=[]).unshift({before,after:r.end,by:'Contoh',at:new Date().toISOString()});render()}
+   else if(!await api('renew',{id:r.id}))return;
+   toast('Diperpanjang hingga '+pretty(example?r.end:data.find(v=>v.id===r.id).end))
+  };cells[6].append(plus);
+  cells[5].innerHTML='<span class="badge" style="--c:'+colors[s]+'">'+(s===2?(days?days+' hari lagi':'Habis hari ini'):names[s])+'</span>';
+  for(const action of ['edit','trash']){
+   const b=document.createElement('button');b.className='flat'+(action==='trash'?' danger':'');b.innerHTML=icon(action);
+   b.title=(action==='edit'?'Edit ':'Hapus ')+r.customer;
+   b.onclick=()=>{selected=id;if(action==='edit')openForm(id);else{$('confirmText').textContent=r.account+' milik '+r.customer+' akan dihapus permanen.';$('confirm').showModal()}};
+   cells[6].append(b);
+  }
+ }
+ $('empty').hidden=!!shown.length;
+ $('empty').textContent=list().length?'Tidak ada hasil. Coba kata kunci lain atau pilih Total Akun.':'Belum ada akun. Pilih Tambah Data atau lihat Contoh.';
+ $('count').textContent=shown.length+' akun ditampilkan';
+ $('page').textContent=page+' / '+total;
+ $('prev').disabled=page===1;$('next').disabled=page===total;
+}
+function mode(value){example=value;filter=0;page=1;$('query').value='';render()}
+$('mine').onclick=()=>mode(false);$('demo').onclick=()=>mode(true);
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('query').oninput=$('sort').onchange=()=>{page=1;render()};
+const inputs=$('form').elements;
+function openForm(id){
+ selected=id;
+ $('title').textContent=(id<0?'Tambah Data':'Edit Data')+(example?' Contoh':'');
+ const r=list()[id]||{start:today(),end:shift(today(),30)};
+ fields.forEach(k=>inputs[k].value=r[k]||'');
+ $('ownerLabel').hidden=example||state.me!=='admin';
+ $('owner').replaceChildren(...state.users.filter(u=>u.active||u.name===r.owner).map(u=>new Option(u.name,u.name)));
+ $('owner').value=r.owner||state.me;$('owner').disabled=id>=0;
+ inputs.phone.oninput=()=>inputs.consent.checked=false;inputs.phone.value=r.phone||'';inputs.consent.checked=!!r.consent;
+ inputs.start.max=today();inputs.end.min=r.start;
+ $('editor').showModal();
+}
+$('add').onclick=()=>openForm(-1);
+inputs.start.onchange=()=>inputs.end.min=inputs.start.value;
+$('month').onclick=()=>{if(inputs.start.reportValidity())inputs.end.value=shift(inputs.start.value,30)};
+async function save(next,dialog){
+ if(example)sample=next;
+ else{
+ const id=data[selected]?.id;
+ const op=dialog==='confirm'?'delete':id?'edit':'add';
+ if(!await api(op,{id,row:op==='delete'?undefined:next[id?selected:0]}))return;
+ }
+ $(dialog).close();mode(example);toast(example?'Data contoh diperbarui':'Perubahan tersimpan');
+}
+$('form').onsubmit=e=>{
+ e.preventDefault();
+ const r=Object.fromEntries(fields.map(k=>[k,inputs[k].value.trim()]));
+ r.phone=inputs.phone.value.replace(/[ +()-]/g,'').replace(/^0/,'62');
+ r.consent=inputs.consent.checked;r.owner=$('owner').value||state.me;
+ if((r.phone||r.consent)&&!/^[1-9]\d{7,14}$/.test(r.phone))return alert('Isi nomor WhatsApp yang valid.');
+ if(example&&selected>=0)r.history=list()[selected].history;
+ const next=list().slice();
+ if(selected<0)next.unshift(r);else next[selected]=r;
+ save(next,'editor');
+};
+$('remove').onclick=()=>save(list().filter((_,i)=>i!==selected),'confirm');
+$('csv').onclick=()=>{
+ if(!shown.length)return toast('Tidak ada data untuk diekspor');
+ const quote=v=>'"'+(/^[\s]*[=+@-]/.test(v)?"'":"")+v.replaceAll('"','""')+'"';
+ const rows=[labels.slice(0,6),...shown.map(r=>[...fields.map(k=>r[k]),names[status(r)]])];
+ const blob=new Blob(['\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(example?'contoh-':'rekap-')+today()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+function signed(out){
+ $('login').hidden=!out;$('app').hidden=$('switch').hidden=out;
+ if(out){document.querySelectorAll('dialog').forEach(d=>d.close());$('form').reset();$('content').replaceChildren();$('rows').replaceChildren();state={};data=[];shown=[];example=false}
+}
+async function api(op,args={}){
+ if(busy)return false;
+ busy=true;
+ try{
+ const res=await fetch('/api/app?op='+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...args,rev:state.rev})})
+ const response=await res.json();
+ if(res.status===401||op==='logout')signed(true);
+ if(!res.ok){if(op==='list'&&res.status===401)return false;throw Error(response.error)}
+ if(op!=='logout'){
+ state=response;data=state.rows;signed(false);render()
+ }
+ return true
+ }catch(e){alert(e.message);return false}finally{busy=false}
+}
+if(location.protocol==='file:')$('hint').textContent='Buka domain produksi dari Vercel.';
+else api('list');
+$('signin').onsubmit=async e=>{e.preventDefault();if(await api('login',Object.fromEntries(new FormData(e.target))))e.target.reset()}
+$('logout').onclick=async()=>{if(await api('logout'))location.reload()}
+$('refresh').onclick=async()=>{if(await api('list'))toast('Data diperbarui')}
+function panel(title,html=''){
+ $('heading').textContent=title;$('content').innerHTML=html;
+ if(!$('panel').open)$('panel').showModal()
+}
+function entry(text,desc){
+ const el=document.createElement('div');el.className='entry';
+ const p=document.createElement('p');p.textContent=desc;
+ el.append(text,p);$('content').append(el);return el
+}
+$('history').onclick=()=>{
+ panel('Riwayat perpanjangan','<p>Termasuk perubahan manual tanggal habis.</p>')
+ const events=list().flatMap(r=>(r.history||[]).map(h=>({...h,r}))).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))
+ if(!events.length)entry('Belum ada perubahan tanggal.','Gunakan tombol +30 hari pada akun.')
+ for(const h of events)entry(h.r.customer+' · '+h.r.account,pretty(h.before)+' → '+pretty(h.after)+' • '+h.by+' • '+new Date(h.at).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB')
+}
+const passField='<label>Kata sandi baru<input name="pass" minlength="12" maxlength="256" required type="password" autocomplete="new-password"></label><small>Minimal 12 karakter</small>'
+$('profile').onclick=()=>{
+ panel('Ganti kata sandi','<form id="password"><label>Sandi saat ini<input type="password" name="old" required autocomplete="current-password"></label>'+passField+'<div class="buttons"><button class="primary">Simpan</button></div></form>')
+ $('password').onsubmit=async e=>{e.preventDefault();if(await api('password',Object.fromEntries(new FormData(e.target)))){$('panel').close();toast('Kata sandi diganti')}}
+}
+$('team').onclick=function team(){
+ panel('Kelola reseller','<p>Reseller hanya dapat mengelola pelanggannya sendiri.</p><form id="create"><label>Username<input name="name" required pattern="[a-z0-9_.\\-]{3,32}" placeholder="contoh toko_jaya"></label>'+passField+'<div class="buttons"><button class="primary">Buat reseller</button></div></form>')
+ $('create').onsubmit=async e=>{e.preventDefault();if(await api('create',Object.fromEntries(new FormData(e.target))))team()}
+ for(const u of state.users.slice(1)){
+ const el=entry(u.name,data.filter(r=>r.owner===u.name).length+' akun • '+(u.active?'Aktif':'Nonaktif'))
+ const b=document.createElement('button');b.textContent=u.active?'Nonaktifkan':'Aktifkan';el.append(b);
+ b.onclick=async()=>{if(await api('toggle',{name:u.name}))team()}
+ }
+}
+$('wa').onclick=()=>{
+ panel('Pengingat WhatsApp','<p>'+(state.wa?'Jadwal aktif • '+data.filter(r=>r.consent).length+' pelanggan memberi izin.':'Belum aktif. Lengkapi konfigurasi Meta di server sesuai panduan.')+'</p><p>H-3, H-1 dan hari terakhir, sekali sehari sekitar 09.00 WIB. Hanya untuk nomor dengan persetujuan.</p><p>Aktivitas terakhir</p>')
+ for(const l of state.log)entry(l.customer+' • H-'+l.days,l.date+' • '+l.status)
+ if(!state.log.length)entry('Belum ada pengiriman.','')
+}
+function parseCSV(text){
+ const rows=[];let row=[],value='',quoted=false;
+ for(let i=0;i<text.length;i++){
+ const c=text[i];
+ if(c==='"'){
+ if(quoted&&text[i+1]==='"'){value+='"';i++}else quoted=!quoted
+ }else if(!quoted&&c===','){row.push(value);value=''}
+ else if(!quoted&&c==='\n'){row.push(value);rows.push(row);row=[];value=''}
+ else if(c!=='\r')value+=c;
+ }
+ if(quoted)throw Error()
+ if(value||row.length)rows.push([...row,value])
+ if(rows.shift()?.slice(0,5).join(',')!==labels.slice(0,5).join(',')||!rows.length)throw Error()
+ return rows.map(cols=>Object.fromEntries(fields.map((k,i)=>[k,cols[i].replace(/^'(?=[=+@-])/,'')])))
+}
+function download(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify({format:'zectopay-2',rows:data},null,2)],{type:'application/json'}))
+ const a=document.createElement('a');a.href=url;a.download='zectopay-'+today()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),4000)
+}
+$('backup').onclick=()=>{
+ panel('Cadangan pelanggan','<p>Semua pelanggan dan riwayat, tanpa sandi, pengguna atau log WhatsApp. Simpan berkas secara privat.</p><div class="buttons"><button id="export" class="primary">Unduh JSON</button></div><hr><label>Impor CSV versi lama<input id="legacy" type="file" accept=".csv"></label><p>Data ditambahkan ke akun admin. Baris identik dilewati.</p><div class="buttons"><button id="importCSV">Impor CSV</button></div><hr><label>Pulihkan JSON<input id="file" type="file" accept=".json"></label><p>Pemulihan mengganti semua pelanggan. Buat username reseller yang sama terlebih dahulu. Izin WhatsApp akan dinonaktifkan untuk ditinjau ulang.</p><div class="buttons"><button id="restore">Pulihkan</button></div>')
+ $('export').onclick=download;
+ $('importCSV').onclick=async()=>{
+ const f=$('legacy').files[0];if(!f||f.size>1800000)return alert('Pilih CSV hingga 1,8 MB.')
+ try{
+ const items=parseCSV(await f.text())
+ if(window.confirm('Impor '+items.length+' baris ke akun admin?')&&await api('import',{items})){
+ $('panel').close();mode(false);toast('Impor selesai')
+ }
+ }catch{alert('Gunakan CSV hasil ekspor ZECTOPAY.')}
+ };
+ $('restore').onclick=async()=>{
+ const f=$('file').files[0];if(!f||f.size>3500000)return alert('Pilih JSON hingga 3,5 MB.')
+ try{
+ const file=JSON.parse(await f.text())
+ if(file?.format!=='zectopay-2'||!Array.isArray(file.rows)||!file.rows.length)throw Error()
+ if(!window.confirm('Ganti '+data.length+' pelanggan dengan '+file.rows.length+' pelanggan?'))return
+ if(data.length)download()
+ if(await api('restore',{file})){$('panel').close();mode(false);toast('Data dipulihkan')}
+ }catch{alert('Cadangan tidak valid atau kosong.')}
+ }
+}
+
+let date=today();setInterval(()=>{if(date!==today()){date=today();render()}},15000);
+</script>
+</html>
